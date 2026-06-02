@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BOLLER | Plan Estratégico de Contenido 90 Días</title>
+  <style>
+    :root{
+      --navy:#003049;
+      --navy-2:#062235;
+      --bone:#F4F3EE;
+      --sand:#DDCEB3;
+      --dark:#2B2B2B;
+      --muted:rgba(244,243,238,.72);
+      --soft:rgba(244,243,238,.10);
+      --line:rgba(244,243,238,.16);
+      --gold:#CBB47A;
+      --green:#2A8C72;
+      --red:#B55D52;
+      --white:#fff;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      background:
+        radial-gradient(circle at 85% 0%, rgba(221,206,179,.22), transparent 34%),
+        radial-gradient(circle at 10% 20%, rgba(244,243,238,.08), transparent 30%),
+        linear-gradient(180deg, var(--navy), #041723 60%, #020a10);
+      color:var(--bone);
+    }
+
+    a{color:inherit;text-decoration:none}
+
+    .topbar{
+      position:fixed;
+      top:0; left:0; right:0;
+      z-index:100;
+      height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      padding:0 34px;
+      backdrop-filter:blur(16px);
+      background:rgba(0,48,73,.72);
+      border-bottom:1px solid var(--line);
+    }
+
+    .logo{
+      letter-spacing:.22em;
+      font-weight:900;
+      font-size:17px;
+    }
+
+    .nav{
+      display:flex;
+      gap:18px;
+      font-size:12px;
+      letter-spacing:.12em;
+      text-transform:uppercase;
+      color:rgba(244,243,238,.68);
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+
+    .nav a:hover{color:var(--sand)}
+
+    .section{
+      min-height:100vh;
+      padding:116px 7vw 76px;
+      position:relative;
+      border-bottom:1px solid rgba(244,243,238,.08);
+    }
+
+    .hero{
+      min-height:100vh;
+      display:grid;
+      grid-template-columns:1.15fr .85fr;
+      gap:56px;
+      align-items:center;
+      padding-top:120px;
+    }
+
+    .kicker{
+      color:var(--sand);
+      text-transform:uppercase;
+      letter-spacing:.22em;
+      font-size:13px;
+      font-weight:800;
+      margin-bottom:18px;
+    }
+
+    h1,h2,h3{margin:0;line-height:.98}
+    h1{
+      font-size:clamp(48px,7vw,92px);
+      letter-spacing:-.055em;
+      max-width:1020px;
+    }
+    h2{
+      font-size:clamp(36px,4.6vw,68px);
+      letter-spacing:-.045em;
+      max-width:1180px;
+      margin-bottom:24px;
+    }
+    h3{
+      font-size:26px;
+      letter-spacing:-.02em;
+      margin-bottom:14px;
+    }
+
+    p{
+      font-size:20px;
+      line-height:1.55;
+      color:var(--muted);
+      max-width:980px;
+    }
+
+    .lead{
+      font-size:26px;
+      line-height:1.42;
+      color:rgba(244,243,238,.86);
+      margin-top:26px;
+    }
+
+    .big-quote{
+      margin-top:48px;
+      font-size:clamp(32px,4vw,58px);
+      line-height:1.08;
+      letter-spacing:-.04em;
+      font-weight:900;
+      max-width:1050px;
+      color:var(--white);
+    }
+
+    .accent{color:var(--sand)}
+
+    .hero-card{
+      background:linear-gradient(180deg, rgba(244,243,238,.13), rgba(244,243,238,.055));
+      border:1px solid var(--line);
+      border-radius:34px;
+      padding:32px;
+      box-shadow:0 30px 90px rgba(0,0,0,.25);
+    }
+
+    .metric{
+      border-left:2px solid var(--sand);
+      padding-left:20px;
+      margin:26px 0;
+    }
+    .metric b{
+      display:block;
+      font-size:52px;
+      color:var(--white);
+      letter-spacing:-.05em;
+    }
+    .metric span{
+      color:var(--muted);
+      font-size:16px;
+    }
+
+    .grid-2{
+      display:grid;
+      grid-template-columns:repeat(2, minmax(0,1fr));
+      gap:22px;
+      margin-top:36px;
+    }
+
+    .grid-3{
+      display:grid;
+      grid-template-columns:repeat(3, minmax(0,1fr));
+      gap:20px;
+      margin-top:34px;
+    }
+
+    .grid-4{
+      display:grid;
+      grid-template-columns:repeat(4, minmax(0,1fr));
+      gap:18px;
+      margin-top:34px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(244,243,238,.10), rgba(244,243,238,.045));
+      border:1px solid var(--line);
+      border-radius:26px;
+      padding:26px;
+      min-height:170px;
+    }
+    .card strong{
+      display:block;
+      color:var(--white);
+      font-size:23px;
+      margin-bottom:10px;
+      letter-spacing:-.02em;
+    }
+    .card span,.card li{
+      color:var(--muted);
+      font-size:16px;
+      line-height:1.42;
+    }
+    ul{margin:12px 0 0;padding-left:20px}
+
+    .pill{
+      display:inline-flex;
+      padding:9px 13px;
+      border-radius:999px;
+      background:rgba(221,206,179,.12);
+      border:1px solid rgba(221,206,179,.28);
+      color:var(--sand);
+      font-size:12px;
+      text-transform:uppercase;
+      letter-spacing:.12em;
+      font-weight:800;
+      margin:4px 6px 4px 0;
+    }
+
+    .table-wrap{
+      overflow:auto;
+      margin-top:28px;
+      border:1px solid var(--line);
+      border-radius:24px;
+      background:rgba(244,243,238,.055);
+    }
+
+    table{
+      width:100%;
+      border-collapse:collapse;
+      min-width:900px;
+    }
+    th,td{
+      text-align:left;
+      vertical-align:top;
+      padding:18px 20px;
+      border-bottom:1px solid var(--line);
+    }
+    th{
+      color:var(--sand);
+      font-size:12px;
+      letter-spacing:.14em;
+      text-transform:uppercase;
+      background:rgba(221,206,179,.09);
+    }
+    td{
+      color:rgba(244,243,238,.80);
+      font-size:15px;
+      line-height:1.45;
+    }
+    tr:last-child td{border-bottom:none}
+
+    .timeline{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:18px;
+      margin-top:36px;
+    }
+    .step{
+      background:rgba(244,243,238,.07);
+      border:1px solid var(--line);
+      border-top:3px solid var(--sand);
+      border-radius:0 0 24px 24px;
+      padding:26px;
+    }
+    .step b{
+      font-size:44px;
+      color:var(--white);
+      letter-spacing:-.04em;
+    }
+    .step p{font-size:16px;margin:10px 0 0}
+
+    .story{
+      margin-top:30px;
+      border:1px solid var(--line);
+      border-radius:28px;
+      overflow:hidden;
+      background:rgba(244,243,238,.055);
+    }
+    .story-head{
+      padding:24px 26px;
+      background:linear-gradient(90deg, rgba(221,206,179,.18), rgba(244,243,238,.05));
+      border-bottom:1px solid var(--line);
+    }
+    .story-head h3{margin-bottom:8px}
+    .story-head p{margin:0;font-size:16px}
+
+    .story-grid{
+      display:grid;
+      grid-template-columns:92px 1.25fr 1.25fr .8fr;
+    }
+    .story-grid > div{
+      padding:14px 16px;
+      border-bottom:1px solid var(--line);
+      border-right:1px solid var(--line);
+      color:rgba(244,243,238,.78);
+      font-size:14px;
+      line-height:1.42;
+    }
+    .story-grid > div:nth-child(4n){border-right:none}
+    .story-grid .head{
+      color:var(--sand);
+      background:rgba(0,48,73,.36);
+      font-size:11px;
+      text-transform:uppercase;
+      letter-spacing:.13em;
+      font-weight:900;
+    }
+    .story-grid .time{
+      color:var(--sand);
+      font-weight:900;
+    }
+    .story-grid .dialogue{
+      color:var(--white);
+      font-weight:650;
+    }
+
+    .note{
+      color:rgba(244,243,238,.62);
+      font-size:15px;
+      line-height:1.5;
+      margin-top:18px;
+      max-width:1140px;
+    }
+
+    .module{
+      background:rgba(244,243,238,.055);
+      border:1px solid var(--line);
+      border-radius:30px;
+      padding:32px;
+      margin-top:26px;
+    }
+
+    .footer-mini{
+      margin-top:48px;
+      padding-top:18px;
+      border-top:1px solid var(--line);
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      color:rgba(244,243,238,.45);
+      text-transform:uppercase;
+      letter-spacing:.14em;
+      font-size:12px;
+    }
+
+    .print-btn{
+      position:fixed;
+      right:26px;
+      bottom:26px;
+      z-index:200;
+      border:none;
+      border-radius:999px;
+      padding:14px 20px;
+      background:var(--sand);
+      color:var(--navy);
+      font-weight:900;
+      cursor:pointer;
+      box-shadow:0 20px 50px rgba(0,0,0,.35);
+    }
+
+    .print-btn:hover{transform:translateY(-1px)}
+
+    @media(max-width:980px){
+      .hero,.grid-2,.grid-3,.grid-4,.timeline{grid-template-columns:1fr}
+      .topbar{height:auto;min-height:72px;align-items:flex-start;flex-direction:column;padding:18px 24px;gap:12px}
+      .nav{justify-content:flex-start}
+      .section{padding:130px 24px 64px}
+      .story-grid{grid-template-columns:1fr}
+      .story-grid > div{border-right:none}
+    }
+
+    @media print{
+      .topbar,.print-btn{display:none}
+      body{background:#003049}
+      .section{min-height:auto;page-break-after:always;padding:48px}
+      .hero{min-height:auto}
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="logo">BOLLER</div>
+    <nav class="nav">
+      <a href="#vision">Visión</a>
+      <a href="#series">Series</a>
+      <a href="#trimestre">Trimestre</a>
+      <a href="#storyboards">Storyboards</a>
+      <a href="#produccion">Producción</a>
+      <a href="#kpis">KPIs</a>
+    </nav>
+  </header>
+
+  <button class="print-btn" onclick="window.print()">Guardar PDF</button>
+
+  <section class="section hero" id="inicio">
+    <div>
+      <div class="kicker">Plan directivo de contenido | 90 días</div>
+      <h1>BOLLER: construir una marca que la gente quiera representar.</h1>
+      <p class="lead">Estrategia de comunicación, series de contenido, casting, producción y ejecución para convertir gorras en una identidad de movimiento, disciplina y superación personal.</p>
+      <div class="big-quote">La gorra es el símbolo. <br><span class="accent">La persona es la historia.</span></div>
+    </div>
+    <aside class="hero-card">
+      <div class="metric"><b>2,760</b><span>gorras disponibles: 23 modelos × 120 piezas</span></div>
+      <div class="metric"><b>7</b><span>reels por semana como ritmo de crecimiento inicial</span></div>
+      <div class="metric"><b>90</b><span>días para validar historias, audiencias, comunidad y ventas</span></div>
+      <div class="metric"><b>12</b><span>protagonistas reales en el primer trimestre</span></div>
+    </aside>
+  </section>
+
+  <section class="section" id="vision">
+    <div class="kicker">Diagnóstico estratégico</div>
+    <h2>No estamos lanzando solamente gorras. Estamos lanzando una forma de verse a uno mismo.</h2>
+    <p>La comunicación de Boller no debe girar alrededor del producto como objeto. Debe girar alrededor de personas activas que usan el deporte, el movimiento y los retos personales para convertirse en mejores versiones de sí mismas.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <strong>Lo que no queremos</strong>
+        <span>Una cuenta que solo muestra gorras, logos, colores y características técnicas. Eso convierte la marca en inventario.</span>
+      </div>
+      <div class="card">
+        <strong>Lo que queremos</strong>
+        <span>Una marca que la gente identifique con disciplina, enfoque, acción, bienestar, superación y satisfacción personal.</span>
+      </div>
+      <div class="card">
+        <strong>Cómo se siente</strong>
+        <span>No soy atleta profesional. Pero todos los días decido moverme, mejorar y dar un poco más.</span>
+      </div>
+    </div>
+
+    <div class="module">
+      <h3>Idea rectora</h3>
+      <p class="lead">Boller representa a personas que viven en movimiento y siempre encuentran una forma de ir por más.</p>
+      <span class="pill">Feel The Rush</span>
+      <span class="pill">Hoy voy por más</span>
+      <span class="pill">Movimiento</span>
+      <span class="pill">Disciplina</span>
+      <span class="pill">Superación personal</span>
+    </div>
+
+    <div class="footer-mini"><span>BOLLER</span><span>Visión de marca</span></div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">Insight central</div>
+    <h2>El deporte no es el destino. Es el entrenamiento para la vida.</h2>
+    <p>Por eso sí conviene unir la meta profesional, personal y deportiva. La persona Boller no separa su vida de su disciplina: lo que aprende corriendo, jugando golf, entrenando o subiendo una montaña también lo aplica en su trabajo y en sus metas personales.</p>
+
+    <div class="grid-2">
+      <div class="card">
+        <strong>Ejemplo simple</strong>
+        <span>“Mi meta de esta semana es correr 10 km.”</span>
+      </div>
+      <div class="card">
+        <strong>Ejemplo Boller</strong>
+        <span>“Mi meta esta semana es correr 10 km sin detenerme, porque si puedo mantener el ritmo cuando estoy cansado, también puedo mantenerlo cuando mi trabajo se pone difícil.”</span>
+      </div>
+    </div>
+
+    <p class="big-quote">No vendemos “ser el mejor”. Vendemos <span class="accent">atreverse a mejorar.</span></p>
+
+    <div class="footer-mini"><span>BOLLER</span><span>Insight emocional</span></div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">Persona Boller</div>
+    <h2>Quién debe aparecer en los videos.</h2>
+    <p>No necesitamos famosos, deportistas profesionales ni modelos perfectos. Necesitamos personas reales que transmitan esfuerzo, enfoque y autenticidad.</p>
+
+    <div class="grid-4">
+      <div class="card"><strong>Profesión real</strong><span>Mercadólogo, médico, arquitecta, empresario, abogada, diseñadora, ingeniero, nutrióloga.</span></div>
+      <div class="card"><strong>Actividad real</strong><span>Corre, juega golf, pádel, entrena, hace hiking o trail. No tiene que ser profesional.</span></div>
+      <div class="card"><strong>Apariencia</strong><span>Normal-activa, atlética ligera o robusta activa. Saludable, cuidada, segura.</span></div>
+      <div class="card"><strong>Actitud</strong><span>Rostros concentrados, esfuerzo real, satisfacción al terminar. Nada arrogante ni forzado.</span></div>
+    </div>
+
+    <div class="module">
+      <h3>Actuación o realidad</h3>
+      <p><strong>Recomendación: 90% realidad, 10% dirección.</strong> No deben actuar. Deben hacer su rutina real mientras la cámara captura los momentos. La voz en off se construye a partir de una entrevista real.</p>
+    </div>
+
+    <div class="footer-mini"><span>BOLLER</span><span>Casting</span></div>
+  </section>
+
+  <section class="section" id="series">
+    <div class="kicker">Sistema de contenido</div>
+    <h2>Una gran idea, seis formatos para no volvernos repetitivos.</h2>
+
+    <div class="table-wrap">
+      <table>
+        <tr>
+          <th>Serie</th><th>Función</th><th>Duración</th><th>Impacto</th><th>Ejemplo</th>
+        </tr>
+        <tr>
+          <td>Hoy Voy Por Más</td>
+          <td>Storytelling emocional y construcción de marca.</td>
+          <td>49 segundos</td>
+          <td>Guardados, compartidos, identificación.</td>
+          <td>Luis corre para despejar la mente y volver más fuerte.</td>
+        </tr>
+        <tr>
+          <td>¿Qué Te Mueve?</td>
+          <td>Entrevista real para comunidad.</td>
+          <td>20-30 segundos</td>
+          <td>Comentarios, mensajes, conexión.</td>
+          <td>“¿Qué te mueve a levantarte antes que todos?”</td>
+        </tr>
+        <tr>
+          <td>El Ritual</td>
+          <td>La gorra como activador mental.</td>
+          <td>15-20 segundos</td>
+          <td>Recordación de producto.</td>
+          <td>Toma la gorra, se la pone, respira, empieza la acción.</td>
+        </tr>
+        <tr>
+          <td>Hoy Soy...</td>
+          <td>Dar personalidad a cada modelo.</td>
+          <td>20-25 segundos</td>
+          <td>Intención de compra.</td>
+          <td>“Hoy soy Adventure. Porque necesito salir para volver a encontrarme.”</td>
+        </tr>
+        <tr>
+          <td>Feel The Rush</td>
+          <td>Emoción visual pura.</td>
+          <td>12-18 segundos</td>
+          <td>Alcance y aspiración.</td>
+          <td>Sudor, respiración, acción, sonrisa final. Sin diálogo.</td>
+        </tr>
+        <tr>
+          <td>Mi Meta de la Semana</td>
+          <td>Participación y metas personales.</td>
+          <td>20-30 segundos</td>
+          <td>Comentarios y comunidad.</td>
+          <td>“Esta semana quiero cerrar un proyecto y completar 4 entrenamientos.”</td>
+        </tr>
+      </table>
+    </div>
+
+    <div class="footer-mini"><span>BOLLER</span><span>Series de contenido</span></div>
+  </section>
+
+  <section class="section" id="trimestre">
+    <div class="kicker">Primer trimestre</div>
+    <h2>Plan de 90 días: 12 protagonistas, 72 a 84 reels.</h2>
+    <p>La estrategia no es producir 84 historias distintas. Es producir 12 historias reales y convertir cada una en varias piezas.</p>
+
+    <div class="timeline">
+      <div class="step"><b>12</b><p>protagonistas reales</p></div>
+      <div class="step"><b>3</b><p>meses de validación</p></div>
+      <div class="step"><b>4</b><p>sesiones principales al mes</p></div>
+      <div class="step"><b>7</b><p>piezas por semana</p></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Mes</th><th>Protagonistas</th><th>Actividad</th><th>Conflicto emocional</th></tr>
+        <tr><td>Mes 1</td><td>Luis, Fernando, Andrea, Erick</td><td>Running, Golf, Pádel, Adventure</td><td>Claridad, paciencia, confianza, superación</td></tr>
+        <tr><td>Mes 2</td><td>Karen, Roberto, Sofía, Carlos</td><td>Fitness, Trail, Running, Golf</td><td>Disciplina, resiliencia, constancia, enfoque</td></tr>
+        <tr><td>Mes 3</td><td>Mariana, Diego, Fernanda, Jorge</td><td>Pádel, Fitness, Adventure, Running</td><td>Equilibrio, exigencia, libertad, avance</td></tr>
+      </table>
+    </div>
+
+    <div class="footer-mini"><span>BOLLER</span><span>90 días</span></div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">Calendario semanal</div>
+    <h2>Publicar diario sin cansar a la audiencia.</h2>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Día</th><th>Serie</th><th>Objetivo</th><th>Ejemplo de contenido</th></tr>
+        <tr><td>Lunes</td><td>¿Qué Te Mueve?</td><td>Conexión emocional</td><td>Andrea responde qué le enseña el pádel sobre confiar.</td></tr>
+        <tr><td>Martes</td><td>Hoy Soy...</td><td>Producto con significado</td><td>“Hoy soy Adventure.”</td></tr>
+        <tr><td>Miércoles</td><td>El Ritual</td><td>Recordación de marca</td><td>Fernando toma su gorra, respira y camina al tee.</td></tr>
+        <tr><td>Jueves</td><td>Carrusel lifestyle</td><td>Estética y detalle</td><td>Rostros, texturas, gorra en uso, ambiente.</td></tr>
+        <tr><td>Viernes</td><td>Hoy Voy Por Más</td><td>Storytelling fuerte</td><td>Luis, 49 segundos, running + claridad mental.</td></tr>
+        <tr><td>Sábado</td><td>Feel The Rush</td><td>Alcance</td><td>Edición rápida, sin voz, pura acción.</td></tr>
+        <tr><td>Domingo</td><td>Mi Meta de la Semana</td><td>Participación</td><td>“Esta semana quiero mejorar mi saque y cerrar un proyecto.”</td></tr>
+      </table>
+    </div>
+
+    <p class="note">Las historias deben intercalarse. No publicar toda la semana de Luis, luego toda la semana de Fernando. La marca debe sentirse como un universo, no como una serie de una sola persona.</p>
+
+    <div class="footer-mini"><span>BOLLER</span><span>Calendario</span></div>
+  </section>
+
+  <section class="section" id="storyboards">
+    <div class="kicker">Storyboards detallados | Mes 1</div>
+    <h2>Formato principal: Hoy Voy Por Más. Duración: 49 segundos.</h2>
+    <p>Cada historia se graba como acción real + voz en off retrospectiva. La persona no habla a cámara durante la acción. La voz se obtiene de entrevista o se graba después.</p>
+
+    <div class="story">
+      <div class="story-head">
+        <h3>Luis | Mercadólogo | Running | “Claridad mental”</h3>
+        <p><span class="pill">Real, no actor</span><span class="pill">30-38 años</span><span class="pill">complexión normal-activa</span><span class="pill">corre 3-4 veces por semana</span></p>
+        <p>Música: piano ambiental al inicio, percusión ligera desde segundo 18, cierre inspiracional suave. Escenarios: oficina, casa, calle tranquila, amanecer.</p>
+      </div>
+      <div class="story-grid">
+        <div class="head">Tiempo</div><div class="head">Acción / escenario</div><div class="head">Voz en off</div><div class="head">Sentimiento</div>
+        <div class="time">0-5s</div><div>Oficina. Laptop, celular, correos. Luis se ve mentalmente cargado.</div><div class="dialogue">Soy Luis. Soy mercadólogo.</div><div>Presión cotidiana.</div>
+        <div class="time">5-10s</div><div>Cierra laptop. Mira por la ventana. Exhala.</div><div class="dialogue">Hay días en que mi cabeza no se apaga.</div><div>Cansancio mental.</div>
+        <div class="time">10-15s</div><div>Toma su gorra Urban/Classic. Se la coloca. Respira.</div><div class="dialogue">Cuando necesito claridad, salgo a correr.</div><div>Cambio de estado.</div>
+        <div class="time">15-25s</div><div>Primeros pasos. Trote suave. Calle vacía.</div><div class="dialogue">No corro contra nadie. Corro para volver a escucharme.</div><div>Libertad.</div>
+        <div class="time">25-35s</div><div>Subida, sudor, respiración, rostro concentrado.</div><div class="dialogue">Cada kilómetro me recuerda que siempre puedo avanzar un poco más.</div><div>Esfuerzo.</div>
+        <div class="time">35-44s</div><div>Termina. Se detiene, manos en rodillas, respira.</div><div class="dialogue">Cuando termino, no todo está resuelto. Pero yo vuelvo más fuerte.</div><div>Satisfacción real.</div>
+        <div class="time">44-49s</div><div>Plano al amanecer. Logo discreto.</div><div class="dialogue">Hoy fui por más. Feel the Rush.</div><div>Inspiración.</div>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="story-head">
+        <h3>Fernando | Empresario | Golf | “Paciencia y precisión”</h3>
+        <p><span class="pill">Golfista amateur real</span><span class="pill">38-48 años</span><span class="pill">complexión media o robusta activa</span><span class="pill">presencia segura</span></p>
+        <p>Música: elegante, minimal, tempo medio, percusión muy sutil. Escenarios: campo de golf al amanecer, locker, tee, fairway, green.</p>
+      </div>
+      <div class="story-grid">
+        <div class="head">Tiempo</div><div class="head">Acción / escenario</div><div class="head">Voz en off</div><div class="head">Sentimiento</div>
+        <div class="time">0-5s</div><div>Fernando llega al club. Cajuela, bolsa de golf, amanecer.</div><div class="dialogue">Soy Fernando. Soy empresario.</div><div>Control.</div>
+        <div class="time">5-11s</div><div>Camina al locker. Toma su gorra In The Hole.</div><div class="dialogue">La mayoría de mis días están llenos de decisiones.</div><div>Responsabilidad.</div>
+        <div class="time">11-16s</div><div>Se coloca la gorra. Ajuste, respiración, mirada al campo.</div><div class="dialogue">En el golf, todo se reduce al siguiente golpe.</div><div>Enfoque.</div>
+        <div class="time">16-26s</div><div>Practica swing. Close-up manos, palo, rostro concentrado.</div><div class="dialogue">Antes quería resultados inmediatos. Este juego me enseñó paciencia.</div><div>Madurez.</div>
+        <div class="time">26-36s</div><div>Golpe real. Camina por fairway. Observa la bola.</div><div class="dialogue">No compito contra otros. Compito contra la versión de mí que se desespera.</div><div>Auto-control.</div>
+        <div class="time">36-44s</div><div>Putt. No importa si entra; importa la concentración.</div><div class="dialogue">Siempre hay una mejor lectura. Una mejor decisión. Un mejor intento.</div><div>Superación.</div>
+        <div class="time">44-49s</div><div>Sonrisa ligera. Camina hacia el siguiente hoyo.</div><div class="dialogue">Hoy fui por más. Feel the Rush.</div><div>Satisfacción.</div>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="story-head">
+        <h3>Andrea | Arquitecta | Pádel | “Confianza y reacción”</h3>
+        <p><span class="pill">Jugadora amateur real</span><span class="pill">28-38 años</span><span class="pill">activa y natural</span><span class="pill">energía social</span></p>
+        <p>Música: beat moderno, fresco, con energía creciente pero no agresiva. Escenarios: oficina, estacionamiento del club, cancha de pádel.</p>
+      </div>
+      <div class="story-grid">
+        <div class="head">Tiempo</div><div class="head">Acción / escenario</div><div class="head">Voz en off</div><div class="head">Sentimiento</div>
+        <div class="time">0-5s</div><div>Andrea sale de oficina con mochila y pala.</div><div class="dialogue">Soy Andrea. Soy arquitecta.</div><div>Transición.</div>
+        <div class="time">5-10s</div><div>Camina hacia la cancha. Saluda a su equipo.</div><div class="dialogue">Mi trabajo exige estructura. El pádel me exige reacción.</div><div>Dinamismo.</div>
+        <div class="time">10-15s</div><div>Toma su gorra Match Point. Se la coloca antes de entrar.</div><div class="dialogue">Cuando empieza el juego, no hay tiempo para dudar.</div><div>Decisión.</div>
+        <div class="time">15-25s</div><div>Calentamiento, saque, pasos laterales, golpe a cristal.</div><div class="dialogue">He aprendido que equivocarme también forma parte del crecimiento.</div><div>Autenticidad.</div>
+        <div class="time">25-36s</div><div>Punto intenso. Rostro concentrado. Celebración breve.</div><div class="dialogue">No juego para ser perfecta. Juego para seguir intentándolo.</div><div>Energía.</div>
+        <div class="time">36-44s</div><div>Choque de manos, risa, respiración agitada.</div><div class="dialogue">Cada punto me recuerda que la confianza se practica.</div><div>Conexión.</div>
+        <div class="time">44-49s</div><div>Andrea mira a cancha, lista para otro punto.</div><div class="dialogue">Hoy fui por más. Feel the Rush.</div><div>Motivación.</div>
+      </div>
+    </div>
+
+    <div class="story">
+      <div class="story-head">
+        <h3>Erick | Médico | Adventure | “Superar la cima anterior”</h3>
+        <p><span class="pill">Senderista real</span><span class="pill">32-45 años</span><span class="pill">puede ser robusto activo</span><span class="pill">disciplina visible</span></p>
+        <p>Música: atmosférica, profunda, cuerdas suaves, percusión orgánica desde segundo 24. Escenarios: casa 4:00 AM, camino, sendero, cima.</p>
+      </div>
+      <div class="story-grid">
+        <div class="head">Tiempo</div><div class="head">Acción / escenario</div><div class="head">Voz en off</div><div class="head">Sentimiento</div>
+        <div class="time">0-5s</div><div>Despertador 4:00 AM. Erick apaga alarma.</div><div class="dialogue">Soy Erick. Soy médico.</div><div>Sacrificio.</div>
+        <div class="time">5-11s</div><div>Prepara mochila: agua, linterna, snack, gorra Adventure.</div><div class="dialogue">Paso la semana tomando decisiones que importan.</div><div>Responsabilidad.</div>
+        <div class="time">11-16s</div><div>Se coloca la gorra. Respira en silencio.</div><div class="dialogue">Por eso necesito momentos donde solo dependa de mí.</div><div>Enfoque.</div>
+        <div class="time">16-27s</div><div>Camina con lámpara. Amanecer empieza. Close-up de botas y rostro.</div><div class="dialogue">No busco conquistar montañas.</div><div>Humildad.</div>
+        <div class="time">27-38s</div><div>Subida difícil. Sudor, pausa, respiración fuerte.</div><div class="dialogue">Busco superar la versión de mí que se quedó en la montaña anterior.</div><div>Esfuerzo.</div>
+        <div class="time">38-44s</div><div>Llega a vista panorámica. Se queda quieto.</div><div class="dialogue">El verdadero reto nunca está afuera.</div><div>Revelación.</div>
+        <div class="time">44-49s</div><div>Plano amplio. Logo discreto.</div><div class="dialogue">Hoy fui por más. Feel the Rush.</div><div>Grandeza tranquila.</div>
+      </div>
+    </div>
+
+    <div class="footer-mini"><span>BOLLER</span><span>Storyboards Mes 1</span></div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">Storyboards base | Mes 2</div>
+    <h2>Mes 2: mismos formatos, nuevos conflictos para evitar repetición.</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Protagonista</th><th>Actividad</th><th>Tipo de persona</th><th>Conflicto</th><th>Diálogo eje</th><th>Escenario</th><th>Música</th></tr>
+        <tr><td>Karen, diseñadora</td><td>Fitness</td><td>28-36, activa, creativa, no fitness extrema</td><td>Disciplina vs motivación</td><td>“La motivación va y viene. La disciplina se queda.”</td><td>Estudio, gym funcional, espejo, pesas</td><td>Beat firme, minimal, creciente</td></tr>
+        <tr><td>Roberto, ingeniero</td><td>Trail</td><td>32-45, complexión media o robusta activa</td><td>Resiliencia</td><td>“Cuando el camino se pone pesado, bajo el ritmo, no la meta.”</td><td>Sendero seco, subida, terreno irregular</td><td>Percusión orgánica, respiración marcada</td></tr>
+        <tr><td>Sofía, abogada</td><td>Running</td><td>28-42, profesionista, disciplinada</td><td>Constancia</td><td>“No todos los días tengo ganas. Pero todos los días decido aparecer.”</td><td>Casa, calle, parque, atardecer</td><td>Piano + beat suave</td></tr>
+        <tr><td>Carlos, emprendedor</td><td>Golf</td><td>35-48, golfista real, presencia empresarial</td><td>Enfoque</td><td>“En los negocios y en el golf, pensar demasiado también te puede costar.”</td><td>Campo, práctica, putting green</td><td>Elegante, tempo medio</td></tr>
+      </table>
+    </div>
+    <p class="note">Estructura para cada uno: 0-5s presentación, 5-15s conflicto, 15-20s ritual con gorra, 20-40s acción, 40-49s reflexión y cierre Boller.</p>
+    <div class="footer-mini"><span>BOLLER</span><span>Mes 2</span></div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">Storyboards base | Mes 3</div>
+    <h2>Mes 3: profundidad emocional y validación de perfiles.</h2>
+    <div class="table-wrap">
+      <table>
+        <tr><th>Protagonista</th><th>Actividad</th><th>Tipo de persona</th><th>Conflicto</th><th>Diálogo eje</th><th>Escenario</th><th>Música</th></tr>
+        <tr><td>Mariana, psicóloga</td><td>Pádel</td><td>30-42, serena, social, juega realmente</td><td>Equilibrio emocional</td><td>“A veces ganar el punto empieza por aprender a soltar el anterior.”</td><td>Consultorio, club, cancha nocturna</td><td>Moderna, cálida, ligera</td></tr>
+        <tr><td>Diego, director comercial</td><td>Fitness</td><td>35-48, ejecutivo activo, no modelo fitness</td><td>Exigencia invisible</td><td>“Hay metas que nadie ve. Por eso también nadie puede hacerlas por ti.”</td><td>Oficina, gym temprano, pesas</td><td>Grave, constante, inspiracional</td></tr>
+        <tr><td>Fernanda, nutrióloga</td><td>Adventure</td><td>28-40, natural, outdoor real</td><td>Libertad</td><td>“Salir no siempre es escapar. A veces es volver a encontrarte.”</td><td>Cocina, mochila, bosque, mirador</td><td>Atmosférica, orgánica</td></tr>
+        <tr><td>Jorge, consultor</td><td>Running</td><td>32-45, viaja, corre para mantener equilibrio</td><td>Avance</td><td>“No busco correr más rápido. Busco no detenerme cuando se complica.”</td><td>Hotel, malecón/calle, amanecer</td><td>Beat progresivo y limpio</td></tr>
+      </table>
+    </div>
+    <div class="footer-mini"><span>BOLLER</span><span>Mes 3</span></div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">Series derivadas | Ejecución</div>
+    <h2>Cómo convertir una historia en 7 piezas.</h2>
+    <div class="grid-3">
+      <div class="card"><strong>1. Hoy Voy Por Más</strong><span>Reel principal de 49 segundos con historia completa.</span></div>
+      <div class="card"><strong>2. ¿Qué Te Mueve?</strong><span>Respuesta real de entrevista. 20-30 segundos.</span></div>
+      <div class="card"><strong>3. El Ritual</strong><span>Tomar la gorra, colocársela, respirar, actuar. 15-20 segundos.</span></div>
+      <div class="card"><strong>4. Hoy Soy...</strong><span>Modelo específico + estado mental. 20-25 segundos.</span></div>
+      <div class="card"><strong>5. Feel The Rush</strong><span>Edición visual rápida sin voz. 12-18 segundos.</span></div>
+      <div class="card"><strong>6. Meta de la Semana</strong><span>Meta profesional + deportiva. 20-30 segundos.</span></div>
+      <div class="card"><strong>7. BTS</strong><span>Behind the scenes, comunidad y naturalidad.</span></div>
+    </div>
+    <div class="footer-mini"><span>BOLLER</span><span>Reutilización</span></div>
+  </section>
+
+  <section class="section" id="produccion">
+    <div class="kicker">Producción mensual</div>
+    <h2>Cómo grabarlo exactamente.</h2>
+    <p>Idealmente se graba en 2 días al mes. Si el equipo está limitado, se puede dividir en 1 día largo de ciudad/deporte + 1 mañana de adventure.</p>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Día</th><th>Horario</th><th>Actividad</th><th>Qué se graba</th><th>Tiempo realista</th></tr>
+        <tr><td>Día 1</td><td>6:00-8:00</td><td>Running</td><td>Ritual, carrera, respiración, entrevista, fotos</td><td>2 horas</td></tr>
+        <tr><td>Día 1</td><td>9:30-12:30</td><td>Golf</td><td>Locker/cajuela, campo, swing, putt, entrevista</td><td>3 horas</td></tr>
+        <tr><td>Día 1</td><td>17:00-19:00</td><td>Pádel</td><td>Llegada, calentamiento, puntos, celebración, entrevista</td><td>2 horas</td></tr>
+        <tr><td>Día 2</td><td>5:00-9:00</td><td>Adventure</td><td>Preparación, ruta, esfuerzo, cima, entrevista</td><td>4 horas</td></tr>
+        <tr><td>Día 2</td><td>11:00-13:00</td><td>Producto/lifestyle</td><td>Detalles de gorras, manos, texturas, fotos web</td><td>2 horas</td></tr>
+      </table>
+    </div>
+
+    <div class="module">
+      <h3>Dirección para personas amateur</h3>
+      <p>No pedirles que actúen. Pedirles que hagan su rutina real. No decir “actúa natural”. Decir: “haz tu calentamiento como siempre”, “juega un punto real”, “camina como lo harías”, “respira antes del golpe”.</p>
+    </div>
+
+    <div class="footer-mini"><span>BOLLER</span><span>Producción</span></div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">Entrevista maestra</div>
+    <h2>Las frases reales son el material más valioso.</h2>
+    <div class="grid-3">
+      <div class="card"><strong>Identidad</strong><ul><li>¿Quién eres?</li><li>¿A qué te dedicas?</li><li>¿Cómo es un día normal para ti?</li></ul></div>
+      <div class="card"><strong>Motivación</strong><ul><li>¿Qué te mueve?</li><li>¿Por qué haces esta actividad?</li><li>¿Qué sientes cuando terminas?</li></ul></div>
+      <div class="card"><strong>Conflicto</strong><ul><li>¿Qué haces cuando no tienes ganas?</li><li>¿Qué reto estás persiguiendo?</li><li>¿Qué te ha enseñado para tu vida?</li></ul></div>
+    </div>
+    <p class="note">La voz en off final puede pulirse, pero la idea debe nacer del protagonista. Eso evita que todos suenen iguales.</p>
+    <div class="footer-mini"><span>BOLLER</span><span>Entrevistas</span></div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">Embajadores sin presupuesto</div>
+    <h2>Team Boller Founding Members.</h2>
+    <p>El intercambio no debe presentarse como “te damos una gorra por salir”. Debe sentirse como una invitación a formar parte de la comunidad fundadora de una marca mexicana.</p>
+
+    <div class="grid-3">
+      <div class="card">
+        <strong>Qué les damos</strong>
+        <span>2 gorras, fotos profesionales, video profesional, aparición en campaña, código personalizado y acceso anticipado.</span>
+      </div>
+      <div class="card">
+        <strong>Qué pedimos</strong>
+        <span>1 sesión, permiso de uso de imagen, 2 historias, 1 publicación colaborativa y etiquetar a Boller.</span>
+      </div>
+      <div class="card">
+        <strong>Filtro</strong>
+        <span>No seguidores. No fama. Sí autenticidad, disciplina, buena presencia y actividad real.</span>
+      </div>
+    </div>
+
+    <div class="module">
+      <h3>Mensaje para invitarlos</h3>
+      <p>“Estamos creando la comunidad fundadora de Boller, una marca mexicana de gorras deportivas premium para personas que viven en movimiento. No buscamos influencers; buscamos personas reales que representen disciplina, actitud y superación. Queremos invitarte a formar parte de nuestras primeras historias.”</p>
+    </div>
+
+    <div class="footer-mini"><span>BOLLER</span><span>Founding Members</span></div>
+  </section>
+
+  <section class="section" id="kpis">
+    <div class="kicker">Medición</div>
+    <h2>El éxito no se mide solo por seguidores.</h2>
+
+    <div class="table-wrap">
+      <table>
+        <tr><th>Objetivo</th><th>Métrica</th><th>Meta 90 días</th><th>Por qué importa</th></tr>
+        <tr><td>Contenido</td><td>Reels publicados</td><td>72-84</td><td>Le da volumen al algoritmo y permite aprender.</td></tr>
+        <tr><td>Comunidad</td><td>Comentarios, compartidos, guardados</td><td>Crecimiento mensual</td><td>Indica identificación real.</td></tr>
+        <tr><td>Captura</td><td>Emails y WhatsApps</td><td>500-1,000 leads</td><td>Construye base propia.</td></tr>
+        <tr><td>Ventas</td><td>Gorras vendidas</td><td>300-500</td><td>Valida demanda inicial.</td></tr>
+        <tr><td>Producto</td><td>Modelos con mayor interés</td><td>Top 5 claros</td><td>Define pauta, inventario y drops.</td></tr>
+      </table>
+    </div>
+
+    <p class="big-quote">La meta de 90 días no es tenerlo todo resuelto. Es saber qué historias, personas y modelos sí mueven a la audiencia.</p>
+
+    <div class="footer-mini"><span>BOLLER</span><span>KPIs</span></div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">Decisiones directivas</div>
+    <h2>Qué necesitamos aprobar para ejecutar.</h2>
+
+    <div class="grid-4">
+      <div class="card"><strong>1. Visión</strong><span>Aprobar que Boller representa personas activas que van por más.</span></div>
+      <div class="card"><strong>2. Protagonistas</strong><span>Elegir los primeros 4 perfiles reales del mes 1.</span></div>
+      <div class="card"><strong>3. Producto</strong><span>Autorizar gorras para Founding Members y producción.</span></div>
+      <div class="card"><strong>4. Modelos héroe</strong><span>Definir 5 modelos prioritarios para comunicar y vender primero.</span></div>
+    </div>
+
+    <p class="big-quote">Sin estas decisiones, se puede publicar contenido. Pero no se puede construir marca con dirección.</p>
+
+    <div class="footer-mini"><span>BOLLER</span><span>Acuerdos</span></div>
+  </section>
+
+  <section class="section">
+    <div class="kicker">Cierre</div>
+    <h2>Boller no debe pedirle a la gente que compre una gorra.</h2>
+    <p class="big-quote">Debe hacer que la gente diga: <span class="accent">“esa marca representa la parte de mí que quiere avanzar.”</span></p>
+    <p class="lead">Si logramos eso, las 23 gorras dejan de ser inventario. Se convierten en 23 formas de expresar una misma mentalidad.</p>
+
+    <div class="footer-mini"><span class="logo">BOLLER</span><span>FEEL THE RUSH</span></div>
+  </section>
+
+</body>
+</html>
